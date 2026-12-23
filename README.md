@@ -1,0 +1,24 @@
+# UCG Youth Asia
+
+The youth companion to the members' site, for ages 5 to 12 and 12 to 19. Plain HTML, CSS and JavaScript, with no build step.
+
+## Add a coloring picture
+
+1. Put the SVG in `coloring/`. Shapes that children should be able to fill need a white fill.
+2. Add an entry to `coloring/pages.json` with `id` (the file name without `.svg`), `set`, `label`, `title`, `verse`, `ref`, `alt` and `colors`. Copy an existing entry as a pattern.
+
+Pictures are grouped by `set`. Buttons to choose a set appear once there are two or more.
+
+## Other content
+
+- `js/data.js`: cities, camps, Holy Days, stories, children's quiz, teens' questions, planner and studies.
+- `js/words.js`: proverbs, verses and teens' quizzes.
+- `holy-days.ics`: the calendar file, the same one as the members' site.
+
+## Go live
+
+Upload the whole folder to any static host. Search engines are told to stay away by the `noindex` line in `index.html`; remove it at launch.
+
+Visitors' colorings, stars, plans and letters stay in their own browser. Nothing is sent anywhere.
+
+Bible verses are from the World English Bible, printed with "the LORD". Teens' quizzes quote the NKJV.

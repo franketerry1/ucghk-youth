@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UCG Youth Asia</title>
+<meta name="claude:search" content="A church youth website for Asia in two halves. Children of 5 to 12 color drawings of the days of Creation on screen, read illustrated Bible stories and play games. Teens of 12 to 19 get answers to big questions, a goal planner, quizzes and a letter to school. A dot map shows the Friday sunset crossing Asia. Bright cartoon and dusk-city illustrations.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#16305C">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="brand" href="#home"><img src="img/icon-192.png" alt=""><span>Youth Asia<small>United Church of God</small></span></a>
+ <nav class="tabs" aria-label="Main">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>Home</a>
+  <a href="#kids" data-v="kids"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Ages 5–12</a>
+  <a href="#teens" data-v="teens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v12H11l-5 4v-4H4zM9.5 8.5a2.5 2.5 0 1 1 2.6 2.6"/></svg>Ages 12–19</a>
+  <a href="#days" data-v="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6h16v14H4zM4 10.500h16M8 3v4M16 3v4"/></svg>Holy Days</a>
+ </nav></div></header>
+<main>
+
+<div class="view on" id="v-home">
+ <section class="dawn"><div class="scene" id="art-dawn"></div><div class="w">
+  <h1>Good morning, Asia</h1>
+  <p class="lead">Coloring, stories and games for children. Straight answers and useful tools for teens. All of it free, and all of it about the God who made you.</p>
+  <p class="hello" id="hello" aria-hidden="true"></p>
+  <div class="doors">
+   <a class="door" href="#kids"><b>Ages 5 to 12</b><span>Color, read and play</span><div class="pic" id="door-kids"></div></a>
+   <a class="door t" href="#teens"><b>Ages 12 to 19</b><span>Ask, plan and grow</span><div class="pic" id="door-teens"></div></a>
+  </div></div></section>
+ <section class="band night"><div class="w sab">
+  <div><canvas id="map" role="img" aria-label="Map of Asia showing where the sun has set on Friday"></canvas>
+   <div class="play"><button class="round" id="map-play" aria-label="Play the sunset"></button><input type="range" id="map-t" min="0" max="1000" value="500" aria-label="Time on Friday"><output id="map-o"></output></div></div>
+  <div><h2>Friday’s sunset brings the Sabbath</h2><p class="lead">It reaches Japan first, then crosses Asia one city at a time. Press play and watch it come.</p>
+   <label for="city">Choose the city nearest you</label><select id="city"></select>
+   <p class="when" id="sab-when"></p><p id="sab-more"></p></div>
+ </div></section>
+ <section class="band next"><div class="w"><div><h2 id="nx-name"></h2><p id="nx-when"></p></div><a class="btn gold" href="#days">See all the Holy Days</a></div></section>
+ <section class="band" id="parents"><div class="w"><h2 class="head">For parents</h2><div class="fam">
+  <div><h3>Safe to hand over</h3><p>There are no accounts, no chat, no comments and no advertising. The site never asks a child for a name, an age or a photo.</p></div>
+  <div><h3>What they make stays with them</h3><p>Coloring, stars, goals and letters are kept only in the browser of the phone or computer they used. Clearing the browser clears them too.</p></div>
+  <div><h3>Do it together</h3><p>Coloring pages print on A4 paper with a line for a name. Each story ends with a question to talk about, and each Holy Day has something to do as a family.</p></div>
+ </div><p class="campp"><b>Thinking about summer?</b> The church runs camps for children and teens around the world. <a href="#t-camp">Read about the camps</a></p></div></section>
+</div>
+
+<div class="view" id="v-kids">
+ <section class="kidtop"><div class="w"><div class="txt"><h1>What shall we do today?</h1><div class="jump" id="jump"></div></div><div class="herd" id="herd"></div></div><div class="grass"></div></section>
+ <section class="mysky"><div class="w"><div><b>My sky</b><span id="sky-n"></span></div><div class="stars" id="stars"></div></div></section>
+ <section class="band skyb" id="k-color"><div class="w"><div class="head"><h2>Color God’s Creation</h2><p class="lead">Seven days, seven pictures. Tap one to color it here, or print it and get your crayons.</p></div><div class="sets" id="sets" hidden></div><div class="sheets" id="sheets"></div></div></section>
+ <section class="band leaf" id="k-story"><div class="w"><div class="head"><h2>Children God noticed</h2><p class="lead">Six true stories from the Bible about girls and boys like you.</p></div><div class="books" id="books"></div></div></section>
+ <section class="band sun" id="k-games"><div class="w play2">
+  <div><h2>Find the pairs</h2><p class="lead" id="mt-say">Turn over two cards. Do they match?</p><div class="cards" id="cards"></div><div class="acts"><button class="btn" id="mt-new">Mix them up</button></div></div>
+  <div><h2>Build a verse</h2><p class="lead">Tap the words in the right order. Say it out loud as you go.</p><div class="slot" id="vb-slot" aria-live="polite"></div><div class="tiles" id="vb-tiles"></div><div class="acts"><button class="btn line" id="vb-again">Start again</button><button class="btn" id="vb-next">Another verse</button></div></div>
+ </div></section>
+ <section class="band peach" id="k-quiz"><div class="w quiz" id="kq"></div></section>
+</div>
+
+<div class="view" id="v-color"><div class="w"><div class="table">
+ <div><a class="backl" href="#kids">← All the pictures</a><div class="paper" id="paper"></div></div>
+ <div class="tools"><h1 id="co-t"></h1>
+  <div class="seg" id="seg" role="group" aria-label="Tool"><button data-m="fill" aria-pressed="true">Fill</button><button data-m="cray" aria-pressed="false">Crayon</button><button data-m="rub" aria-pressed="false">Rub out</button></div>
+  <div class="pal" id="pal" role="group" aria-label="Colors"></div>
+  <div class="trow"><button class="btn w1" id="co-undo">Undo</button><button class="btn w1" id="co-clear">Start again</button></div>
+  <div class="trow"><button class="btn" id="co-save">Save picture</button><button class="btn" id="co-print">Print</button><button class="btn line" id="co-blank" style="grid-column:1/-1">Print it with no color</button></div>
+  <p class="say" id="co-say" role="status"></p>
+  <p class="v" id="co-v"></p></div>
+</div></div></div>
+
+<div class="view" id="v-story"><div class="w"><a class="backl" href="#kids" style="margin-top:14px">← All the stories</a><div class="reader"><div class="pic" id="st-pic"></div>
+ <div><h1 id="st-t"></h1><p class="page" id="st-p" aria-live="polite"></p><div class="dots" id="st-d" aria-hidden="true"></div><div class="acts"><button class="btn line" id="st-b">Back</button><button class="btn" id="st-n">Next</button><button class="btn gold" id="st-say" hidden>Read it to me</button></div><p id="st-r" style="margin-top:18px"></p></div></div></div></div>
+
+<div class="view" id="v-teens">
+ <section class="dusk"><div class="scene" id="art-dusk"></div><div class="w"><h1>Ask the big questions</h1><p class="lead">You are old enough to check things for yourself. Start here, and bring your Bible.</p></div></section>
+ <div class="jumps" id="jumps"><a href="#t-ask">Questions</a><a href="#t-prov">Today’s proverb</a><a href="#t-plan">Goal planner</a><a href="#t-quiz">Quizzes</a><a href="#t-letter">Letter to school</a><a href="#t-young">Young in the Bible</a><a href="#t-camp">Camps</a><a href="#t-study">Studies</a></div>
+ <section class="band" id="t-ask"><div class="w"><h2 class="head">What people your age ask</h2><div class="ask"><div class="qs" id="qs"></div><div class="reply" id="reply"></div></div></div></section>
+ <section class="band prov" id="t-prov"><div class="w"><div class="num" id="pv-n"></div><div><h2 style="font-size:26px">A proverb a day</h2><blockquote id="pv-t"></blockquote><p id="pv-r"></p><p style="margin-top:14px;max-width:36em">Proverbs has 31 chapters, one for every day of the month. Read today’s chapter. It only takes a few minutes.</p><div class="acts"><button class="btn gold" id="pv-b"></button></div></div></div></section>
+ <section class="band" id="t-plan"><div class="w"><div class="head"><h2>Plan a goal that’s worth it</h2><p class="lead">Seven laws of success, from the study in the members’ library. Fill in one line for each. It saves as you type, on this device only.</p></div><div class="laws" id="laws"></div><div class="acts"><button class="btn" id="pl-copy">Copy my plan</button><button class="btn line" id="pl-clear">Clear it</button></div><p class="say" id="pl-say" role="status"></p></div></section>
+ <section class="band duskb" id="t-quiz"><div class="w"><div class="head"><h2>How well do you know it?</h2><p class="lead">Five questions each. The answers are all in the Bible.</p></div><div class="sets" id="tq-sets"></div><div class="quiz" id="tq"></div></div></section>
+ <section class="band peach" id="t-letter"><div class="w"><div class="head"><h2>Tell your school about the Sabbath</h2><p class="lead">An exam on Saturday? The Feast in term time? Ask early and ask politely. Fill this in, then change the letter until it sounds like your family.</p></div><div class="letter">
+  <div class="fields">
+   <label>What do you need?<select id="lt-kind"></select></label>
+   <label>What would you miss?<input type="text" id="lt-what" placeholder="the mathematics exam"></label>
+   <label>Date<input type="date" id="lt-date"></label>
+   <label>Teacher’s name<input type="text" id="lt-teacher" autocomplete="off" placeholder="Ms Tan"></label>
+   <label>Your name and class<input type="text" id="lt-name" autocomplete="off" placeholder="Your name, Form 4B"></label>
+   <label>Parent or guardian who will sign<input type="text" id="lt-parent" autocomplete="off" placeholder="Their name"></label>
+  </div><div><textarea id="lt-out" aria-label="Your letter"></textarea><div class="acts"><button class="btn" id="lt-copy">Copy the letter</button><button class="btn line" id="lt-clear">Clear it</button></div><p class="say" id="lt-say" role="status"></p></div></div></div></section>
+ <section class="band" id="t-young"><div class="w"><div class="head"><h2>They were young too</h2><p class="lead" style="font-weight:600">“Let no man despise your youth; but be an example to those who believe.” 1&nbsp;Timothy&nbsp;4:12</p></div><div class="young" id="young"></div></div></section>
+ <section class="band campb" id="t-camp"><div class="w"><div class="campt"><div class="campart" id="art-camp"></div><div><h2>Go to camp</h2><p class="lead">A week outdoors with friends who believe what you believe. The United Church of God runs United Youth Camps in countries around the world.</p><p>Days are full: sports, hiking, crafts, swimming, a class on living God’s way, and time to talk. What is on offer depends on the camp.</p><p>Teen camps in the United States are for ages 13 to 18, and preteen camps there take ages 5 to 12. For other countries, ask about ages first.</p></div></div>
+  <h3>Where the camps are</h3><div class="stud" id="camps"></div>
+  <p class="campn"><b>Want to go?</b> Talk to your parents and your pastor first. They can help with dates, cost and travel, which change every year.</p><div class="acts"><a class="btn gold" id="camp-all">See the camps on ucg.org</a></div></div></section>
+ <section class="band" id="t-study" style="background:#fff"><div class="w"><div class="head"><h2>Go deeper</h2><p class="lead">Six studies to begin with, from In Black and White. Then take the Bible Correspondence Course, one lesson at a time.</p></div><div class="stud" id="stud"></div><div class="acts"><a class="btn" id="course">Start lesson 1 of 24</a></div></div></section>
+</div>
+
+<div class="view" id="v-days"><section class="band sun daytop"><div class="w"><div><h1>God’s Holy Days</h1><p class="lead">Every one of them is a page in the story of what God is doing. Each begins at sunset the evening before.</p>
+ <div class="pick"><div><label for="city2">Sunset times for</label><select id="city2"></select></div><div class="seg" id="yr" role="group" aria-label="Year"></div><div class="seg" id="who" role="group" aria-label="Written for"><button data-w="k" aria-pressed="true">Ages 5–12</button><button data-w="t" aria-pressed="false">Ages 12–19</button></div></div></div><div class="orbs" id="orbs" aria-hidden="true"></div></div></section><section class="band" style="padding-top:12px"><div class="w">
+ <div class="days" id="day-list"></div><div class="acts"><button class="btn" id="ics">Add them to a calendar</button></div><p class="say" id="ics-say" role="status"></p></div></section></div>
+</main>
+<footer><div class="w"><div><b>Youth Asia</b><p style="margin-top:6px">A youth site of the United Church of God. Verses are from the World English Bible, with God’s name printed as “the LORD”. Verses in the teen quizzes are from the New King James Version.</p></div><nav aria-label="More"><a href="#parents">For parents</a><a id="f-main">United Church of God, Hong Kong</a><a href="https://www.ucg.org/">ucg.org</a></nav></div></footer>
+<div id="sheet" aria-hidden="true"></div>
+<script src="js/stickers.js"></script><script src="js/map.js"></script><script src="js/words.js"></script><script src="js/data.js"></script><script src="js/art.js"></script><script src="js/app.js"></script>
+</body></html>
