@@ -101,8 +101,8 @@ function drawTeenSheets(){const sets=[...new Set(forTeens().map(p=>p.set))];$('t
  const L=inTeenSet();$('tc-note').textContent=SETNOTE[tset]||'';$('tc-sheets').classList.toggle('nine',L.length===9);$('tc-sheets').innerHTML=L.map(tile).join('');$('tc-print').textContent=`Print all ${L.length}`;$('tc-pdf').textContent=`Get all ${L.length} as a PDF`;return fillTiles($('tc-sheets'),L)}
 async function drawSheets(){const sets=[...new Set(forKids().map(p=>p.set))];if(!sets.includes(set)){const k=store.get('set','');set=sets.includes(k)?k:sets[0]}
  drawChips($('sets'),sets,set,s=>{set=s;shownN=8;store.set('set',set);drawSheets();$('all-say').textContent=''});
- const A=inSet(),L=A.slice(0,A.length-shownN===1?A.length:shownN),room=8-L.length;$('set-note').textContent=SETNOTE[set]||'';$('more').hidden=A.length===L.length;$('sheets').classList.toggle('nine',L.length===9);$('all-print').textContent=`Print all ${A.length}`;$('all-pdf').textContent=`Get all ${A.length} as a PDF`;
- $('sheets').innerHTML=L.map(tile).join('')+(room>0?`<div class="more"><div class="pg">${Art.sticker('raincloud')}</div><small style="display:block;margin-top:10px">Coming soon</small><b style="font:600 21px var(--fun)">More pictures to color</b></div>`:'');
+ const A=inSet(),L=A.slice(0,A.length-shownN===1?A.length:shownN);$('set-note').textContent=SETNOTE[set]||'';$('more').hidden=A.length===L.length;$('sheets').classList.toggle('nine',L.length===9);$('all-print').textContent=`Print all ${A.length}`;$('all-pdf').textContent=`Get all ${A.length} as a PDF`;
+ $('sheets').innerHTML=L.map(tile).join('');
  await fillTiles($('sheets'),L)}
 $('more').onclick=()=>{const n=shownN;shownN+=8;drawSheets();$('sheets').children[n]?.focus()};
 let pg=null,wk=null,hist=[],mode='fill',ink=PAL[2][1],svg=null,stroke=null;
