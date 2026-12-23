@@ -88,7 +88,7 @@ const paint=(svg,w)=>{all('[data-i]',svg).forEach(e=>{const c=w.f?.[e.dataset.i]
 const line=([c,d])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('stroke',c);p.setAttribute('stroke-width',13);p.setAttribute('opacity','.85');return p};
 const work=id=>{const w=store.get('col-'+id,null);return w&&w.f?w:{f:{},s:[]}},begun=w=>Object.keys(w.f).length+w.s.length;
 let set='',shownN=8,ready;const SETNOTE={'Creation':'Seven days, seven pictures.','God’s Holy Days':'Passover and the seven Holy Days, in the order they come each year.','The Ten Commandments':'The story of how God gave His ten good rules, and why they matter.','Why God Made You':'Eight pictures about the wonderful plan God has for you.','The Incredible Human Potential':'Why you were born, and what God has in mind for you.','God and His Kingdom':'Who made it all, what God is like, and the good news Jesus brought.','Living God’s Way':'The commandments, the Sabbath, faith and the Church, in everyday life.','Who Made Everything?':'Clocks, chicks, bread and birds all help us see that God is real.','Does God Exist?':'Eight good reasons to look around you and think it through.','Your Future':'Goals worth having, and the world God has promised.'};
-// one set at a time, and never more than eight pictures until the child asks for more
+// one set at a time, and never more than eight pictures until the child asks for more (a ninth is shown too, as three rows of three)
 const inSet=()=>PAGES.filter(p=>p.set===set),forKids=()=>PAGES.filter(p=>p.age!=='teens'),forTeens=()=>PAGES.filter(p=>p.age==='teens');
 const tile=p=>`<a href="#color-${esc(p.id)}"><div class="pg"></div><small>${esc(p.label||p.set)}</small><span class="${got().includes('c:'+p.id)?'done':''}">${esc(p.title)}</span></a>`;
 // each picture shows the young person's own coloring once begun, and the finished example until then
@@ -98,10 +98,10 @@ const drawChips=(box,sets,on,pick)=>{box.hidden=sets.length<2;box.innerHTML=sets
 let tset='';const inTeenSet=()=>forTeens().filter(p=>p.set===tset);
 function drawTeenSheets(){const sets=[...new Set(forTeens().map(p=>p.set))];$('t-color').hidden=!sets.length;if(!sets.includes(tset)){const k=store.get('tset','');tset=sets.includes(k)?k:sets[0]}
  drawChips($('tc-sets'),sets,tset,s=>{tset=s;store.set('tset',s);drawTeenSheets();$('tc-say').textContent=''});
- const L=inTeenSet();$('tc-note').textContent=SETNOTE[tset]||'';$('tc-sheets').innerHTML=L.map(tile).join('');$('tc-print').textContent=`Print all ${L.length}`;$('tc-pdf').textContent=`Get all ${L.length} as a PDF`;return fillTiles($('tc-sheets'),L)}
+ const L=inTeenSet();$('tc-note').textContent=SETNOTE[tset]||'';$('tc-sheets').classList.toggle('nine',L.length===9);$('tc-sheets').innerHTML=L.map(tile).join('');$('tc-print').textContent=`Print all ${L.length}`;$('tc-pdf').textContent=`Get all ${L.length} as a PDF`;return fillTiles($('tc-sheets'),L)}
 async function drawSheets(){const sets=[...new Set(forKids().map(p=>p.set))];if(!sets.includes(set)){const k=store.get('set','');set=sets.includes(k)?k:sets[0]}
  drawChips($('sets'),sets,set,s=>{set=s;shownN=8;store.set('set',set);drawSheets();$('all-say').textContent=''});
- const A=inSet(),L=A.slice(0,shownN),room=8-L.length;$('set-note').textContent=SETNOTE[set]||'';$('more').hidden=A.length<=shownN;$('all-print').textContent=`Print all ${A.length}`;$('all-pdf').textContent=`Get all ${A.length} as a PDF`;
+ const A=inSet(),L=A.slice(0,A.length-shownN===1?A.length:shownN),room=8-L.length;$('set-note').textContent=SETNOTE[set]||'';$('more').hidden=A.length===L.length;$('sheets').classList.toggle('nine',L.length===9);$('all-print').textContent=`Print all ${A.length}`;$('all-pdf').textContent=`Get all ${A.length} as a PDF`;
  $('sheets').innerHTML=L.map(tile).join('')+(room>0?`<div class="more"><div class="pg">${Art.sticker('raincloud')}</div><small style="display:block;margin-top:10px">Coming soon</small><b style="font:600 21px var(--fun)">More pictures to color</b></div>`:'');
  await fillTiles($('sheets'),L)}
 $('more').onclick=()=>{const n=shownN;shownN+=8;drawSheets();$('sheets').children[n]?.focus()};

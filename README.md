@@ -9,7 +9,7 @@ The youth companion to the members' site, for ages 5 to 12 and 12 to 19. Plain H
 
 A new picture works on phones, iPads and paper with nothing else to do: printing and the PDFs are made from the same SVG.
 
-Pictures are grouped by `set`. A new set name gets its own button by itself. Each page shows one set at a time. The page for ages 5 to 12 shows eight pictures at most, with a button for more, so keep a set for ages 12 to 19 to eight. The line under the buttons comes from `SETNOTE` in `js/app.js`.
+Pictures are grouped by `set`. A new set name gets its own button by itself. Each page shows one set at a time. The page for ages 5 to 12 shows eight pictures at most (or a full set of nine), with a button for more, so keep a set for ages 12 to 19 to eight or nine. The line under the buttons comes from `SETNOTE` in `js/app.js`.
 
 An entry with `"age": "teens"` shows on the page for ages 12 to 19 instead, under "Color and think". All the pages except Creation are drawn by `draw-coloring-pages.js`, kept outside this site.
 
