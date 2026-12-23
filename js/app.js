@@ -70,7 +70,7 @@ async function save(name,blob){if(!window.claude){const a=document.createElement
 $('ics').onclick=async()=>{try{const t=await(await fetch('holy-days.ics')).text();$('ics-say').textContent=await save('holy-days.ics',new Blob([t],{type:'text/calendar'}))+' Open the file to add the days.'}catch(e){$('ics-say').textContent='The calendar file could not be opened. Check your connection.'}};
 
 /* ---------- stars ---------- */
-let PAGES=[];const starIds=()=>[...PAGES.map(p=>'c:'+p.id),...STORIES.map(s=>'s:'+s.id),...VERSES.map((v,i)=>'v:'+i),'g:match','g:quiz'];
+let PAGES=[];const starIds=()=>[...forKids().map(p=>'c:'+p.id),...STORIES.map(s=>'s:'+s.id),...VERSES.map((v,i)=>'v:'+i),'g:match','g:quiz'];
 const got=()=>{const g=store.get('stars',[]);return Array.isArray(g)?g:[]};
 function drawStars(fresh){const g=got(),L=starIds(),n=L.filter(i=>g.includes(i)).length;$('sky-n').textContent=n===L.length?'Every star is shining!':n?`${n} of ${L.length} stars are shining`:`Finish something to light a star`;
  $('stars').innerHTML=L.map((id,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'got':''}${fresh&&i===n-1?' pop':''}"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.400 7L12 17.700 5.800 21.200l1.400-7L2 9.400l7-.8z"/></svg>`).join('')}
@@ -87,25 +87,28 @@ const paint=(svg,w)=>{all('[data-i]',svg).forEach(e=>{const c=w.f?.[e.dataset.i]
  g.replaceChildren(...(w.s||[]).map(line));return svg};
 const line=([c,d])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('stroke',c);p.setAttribute('stroke-width',13);p.setAttribute('opacity','.85');return p};
 const work=id=>{const w=store.get('col-'+id,null);return w&&w.f?w:{f:{},s:[]}},begun=w=>Object.keys(w.f).length+w.s.length;
-let set='',shownN=8,ready;const SETNOTE={'Creation':'Seven days, seven pictures.','God’s Holy Days':'Passover and the seven Holy Days, in the order they come each year.','The Ten Commandments':'The story of how God gave His ten good rules, and why they matter.'};
+let set='',shownN=8,ready;const SETNOTE={'Creation':'Seven days, seven pictures.','God’s Holy Days':'Passover and the seven Holy Days, in the order they come each year.','The Ten Commandments':'The story of how God gave His ten good rules, and why they matter.','Why God Made You':'Eight pictures about the wonderful plan God has for you.'};
 // one set at a time, and never more than eight pictures until the child asks for more
-const inSet=()=>PAGES.filter(p=>p.set===set);
-async function drawSheets(){const sets=[...new Set(PAGES.map(p=>p.set))];if(!sets.includes(set)){const k=store.get('set','');set=sets.includes(k)?k:sets[0]}
+const inSet=()=>PAGES.filter(p=>p.set===set),forKids=()=>PAGES.filter(p=>p.age!=='teens'),forTeens=()=>PAGES.filter(p=>p.age==='teens');
+const tile=p=>`<a href="#color-${esc(p.id)}"><div class="pg"></div><small>${esc(p.label||p.set)}</small><span class="${got().includes('c:'+p.id)?'done':''}">${esc(p.title)}</span></a>`;
+// each picture shows the young person's own coloring once begun, and the finished example until then
+const fillTiles=(box,L)=>Promise.all(L.map(async(p,i)=>{try{const s=(await getSvg(p)).cloneNode(true),w=work(p.id);paint(s,begun(w)?w:{f:p.colors||{}});box.children[i].firstChild.replaceChildren(s)}catch(e){}}));
+function drawTeenSheets(){const L=forTeens();$('t-color').hidden=!L.length;$('tc-sheets').innerHTML=L.map(tile).join('');$('tc-print').textContent=`Print all ${L.length}`;$('tc-pdf').textContent=`Get all ${L.length} as a PDF`;return fillTiles($('tc-sheets'),L)}
+async function drawSheets(){const sets=[...new Set(forKids().map(p=>p.set))];if(!sets.includes(set)){const k=store.get('set','');set=sets.includes(k)?k:sets[0]}
  $('sets').hidden=sets.length<2;$('sets').innerHTML=sets.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${s===set}">${esc(s)}<small>${PAGES.filter(p=>p.set===s).length} pictures</small></button>`).join('');$('sets').onclick=e=>{const c=e.target.closest('.chip');if(c){set=sets[c.dataset.i];shownN=8;store.set('set',set);drawSheets();$('all-say').textContent=''}};
  const A=inSet(),L=A.slice(0,shownN),room=8-L.length;$('set-note').textContent=SETNOTE[set]||'';$('more').hidden=A.length<=shownN;$('all-print').textContent=`Print all ${A.length}`;$('all-pdf').textContent=`Get all ${A.length} as a PDF`;
- $('sheets').innerHTML=L.map(p=>`<a href="#color-${esc(p.id)}"><div class="pg"></div><small>${esc(p.label||p.set)}</small><span class="${got().includes('c:'+p.id)?'done':''}">${esc(p.title)}</span></a>`).join('')+(room>0?`<div class="more"><div class="pg">${Art.sticker('raincloud')}</div><small style="display:block;margin-top:10px">Coming soon</small><b style="font:600 21px var(--fun)">More pictures to color</b></div>`:'');
- // each picture shows the child's own coloring once begun, and the finished example until then
- await Promise.all(L.map(async(p,i)=>{try{const s=(await getSvg(p)).cloneNode(true),w=work(p.id);paint(s,begun(w)?w:{f:p.colors||{}});$('sheets').children[i].firstChild.replaceChildren(s)}catch(e){}}))}
+ $('sheets').innerHTML=L.map(tile).join('')+(room>0?`<div class="more"><div class="pg">${Art.sticker('raincloud')}</div><small style="display:block;margin-top:10px">Coming soon</small><b style="font:600 21px var(--fun)">More pictures to color</b></div>`:'');
+ await fillTiles($('sheets'),L)}
 $('more').onclick=()=>{const n=shownN;shownN+=8;drawSheets();$('sheets').children[n]?.focus()};
 let pg=null,wk=null,hist=[],mode='fill',ink=PAL[2][1],svg=null,stroke=null;
 $('pal').innerHTML=PAL.map(([n,c])=>`<button aria-label="${n}" title="${n}" data-c="${c}" style="background:${c}" aria-pressed="${c===ink}"></button>`).join('');
 const setMode=m=>{mode=m;all('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('paper').classList.toggle('cr',m==='cray')};
 $('pal').onclick=e=>{const c=e.target.dataset.c;if(!c)return;ink=c;all('#pal button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));if(mode==='rub')setMode('fill')};$('seg').onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
 const keep=()=>{hist.push(JSON.stringify(wk));if(hist.length>60)hist.shift()};
-function saved(){store.set('col-'+pg.id,wk);const need=Math.min(8,Math.ceil(all('[data-i]',svg).length*.3));if(Object.keys(wk.f).length+Math.floor(wk.s.length/2)>=need&&award('c:'+pg.id))$('co-say').textContent='Beautiful! You lit a star in your sky.'}
+function saved(){store.set('col-'+pg.id,wk);const need=Math.min(8,Math.ceil(all('[data-i]',svg).length*.3));if(Object.keys(wk.f).length+Math.floor(wk.s.length/2)>=need&&pg.age!=='teens'&&award('c:'+pg.id))$('co-say').textContent='Beautiful! You lit a star in your sky.'}
 let zoom=1;const setZoom=z=>{const P=$('paper');if(!svg)return;z=Math.max(1,Math.min(3,z));const cx=(P.scrollLeft+P.clientWidth/2)/P.scrollWidth,cy=(P.scrollTop+P.clientHeight/2)/P.scrollHeight;if(zoom===1&&z>1){const b=svg.getBoundingClientRect();P.style.height=P.offsetHeight+'px';P.dataset.w=Math.max(b.width,P.clientWidth-28)}zoom=z;P.classList.toggle('zoomed',z>1);if(z>1){svg.style.width=P.dataset.w*z+'px';P.scrollLeft=cx*P.scrollWidth-P.clientWidth/2;P.scrollTop=cy*P.scrollHeight-P.clientHeight/2}else{svg.style.width=P.style.height=''}$('z-in').disabled=z===3;$('z-out').disabled=z===1};
 $('z-in').onclick=()=>setZoom(zoom+.75);$('z-out').onclick=()=>setZoom(zoom-.75);addEventListener('resize',()=>zoom>1&&innerWidth!==lastW&&setZoom(1)||(lastW=innerWidth));let lastW=innerWidth;
-async function openColor(id){await ready;setZoom(1);pg=PAGES.find(p=>p.id===id);if(!pg){location.hash='kids';return}wk=work(id);hist=[];$('co-t').textContent=pg.title;$('co-story').textContent=pg.story||'';$('co-v').textContent=pg.verse?`“${pg.verse.replace(/“/g,'‘').replace(/”/g,'’')}” ${pg.ref}`:'';set=pg.set;shownN=Math.max(8,Math.ceil((inSet().indexOf(pg)+1)/8)*8);{const S=inSet(),n=S[(S.indexOf(pg)+1)%S.length];$('co-next').href='#color-'+n.id;$('co-next').hidden=S.length<2;$('co-next').querySelector('span').textContent=n.title}$('co-say').textContent='';$('paper').textContent='';
+async function openColor(id){await ready;setZoom(1);pg=PAGES.find(p=>p.id===id);if(!pg){location.hash='kids';return}wk=work(id);hist=[];$('co-t').textContent=pg.title;$('co-story').textContent=pg.story||'';$('co-v').textContent=pg.verse?`“${pg.verse.replace(/“/g,'‘').replace(/”/g,'’')}” ${pg.ref}`:'';const teen=pg.age==='teens',S0=PAGES.filter(p=>p.set===pg.set);$('co-back').href=teen?'#t-color':'#kids';if(!teen){set=pg.set;shownN=Math.max(8,Math.ceil((S0.indexOf(pg)+1)/8)*8)}{const S=S0,n=S[(S.indexOf(pg)+1)%S.length];$('co-next').href='#color-'+n.id;$('co-next').hidden=S.length<2;$('co-next').querySelector('span').textContent=n.title}$('co-say').textContent='';$('paper').textContent='';
  try{svg=(await getSvg(pg)).cloneNode(true)}catch(e){$('paper').textContent='This picture could not be opened. Check your connection and try again.';return}paint(svg,wk);$('paper').replaceChildren(svg);setZoom(1)}
 const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return p.x.toFixed(1)+','+p.y.toFixed(1)};
 $('paper').onclick=e=>{const i=e.target.dataset?.i;if(i==null||mode==='cray'||!svg)return;const v=mode==='rub'?undefined:ink;if(wk.f[i]===v&&!(mode==='rub'&&wk.s.length))return;keep();if(v)wk.f[i]=v;else{delete wk.f[i];
@@ -145,7 +148,8 @@ $('co-print').onclick=()=>svg&&make($('co-say'),()=>printPages([[pg,wk]]));$('co
 $('co-pdf').onclick=()=>svg&&make($('co-say'),async()=>hand(pg.id+'-to-print.pdf',await pdfOf([[pg,blank]])));
 const shown=()=>inSet().map(p=>[p,blank]);
 $('all-print').onclick=()=>PAGES.length&&make($('all-say'),()=>printPages(shown()));$('all-pdf').onclick=()=>PAGES.length&&make($('all-say'),async()=>hand('coloring-book.pdf',await pdfOf(shown())));
-ready=fetch('coloring/pages.json').then(r=>r.json()).then(L=>{PAGES=L.filter(p=>p&&/^[\w-]+$/.test(p.id))}).catch(()=>{}).then(()=>{drawSheets();drawStars()});
+const teenAll=()=>forTeens().map(p=>[p,blank]);$('tc-print').onclick=()=>make($('tc-say'),()=>printPages(teenAll()));$('tc-pdf').onclick=()=>make($('tc-say'),async()=>hand('coloring-book.pdf',await pdfOf(teenAll())));
+ready=fetch('coloring/pages.json').then(r=>r.json()).then(L=>{PAGES=L.filter(p=>p&&/^[\w-]+$/.test(p.id))}).catch(()=>{}).then(()=>{drawSheets();drawTeenSheets();drawStars()});
 
 /* ---------- stories ---------- */
 const drawBooks=()=>{$('books').innerHTML=STORIES.map(s=>`<a href="#story-${s.id}"><div class="pic">${Art.story(s.id)}</div><h3 class="${got().includes('s:'+s.id)?'done':''}">${s.t}</h3><p>${s.who}, ${s.ref}</p></a>`).join('')};drawBooks();
@@ -213,8 +217,8 @@ $('stud').innerHTML=TEENSTUDY.map(s=>`<a href="${MAIN+s[1]}">${s[0]}<small>${s[2
 
 /* ---------- which page ---------- */
 function route(){hush();const h=location.hash.slice(1);let v='home',go=null;if(['kids','teens','days'].includes(h))v=h;else if(/^color-/.test(h)){v='color';openColor(h.slice(6))}else if(/^story-/.test(h)){v='story';openStory(h.slice(6))}else if(/^k-/.test(h)&&$(h)){v='kids';go=h}else if(/^t-/.test(h)&&$(h)){v='teens';go=h}else if(h==='parents')go=h;
- all('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));const tab={color:'kids',story:'kids'}[v]||v;all('.tabs a').forEach(a=>a.dataset.v===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v==='kids'){drawBooks();if(PAGES.length){drawSheets();drawStars()}}if(v==='home')drawMap();if(v!=='home')stop();
+ all('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));const tab={color:/^color-teen-/.test(h)?'teens':'kids',story:'kids'}[v]||v;all('.tabs a').forEach(a=>a.dataset.v===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='kids'){drawBooks();if(PAGES.length){drawSheets();drawStars()}}if(v==='teens'&&PAGES.length)drawTeenSheets();if(v==='home')drawMap();if(v!=='home')stop();
  if(go)$(go).scrollIntoView({behavior:'auto'});else scrollTo(0,0)}
 addEventListener('hashchange',route);drawSab();drawNext();drawDays();route();document.fonts?.ready.then(drawMap);
 }
