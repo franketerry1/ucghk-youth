@@ -11,6 +11,8 @@ A new picture works on phones, iPads and paper with nothing else to do: printing
 
 Pictures are grouped by `set`. A new set name gets its own button by itself. The page shows one set at a time and eight pictures at most, with a button for more.
 
+An entry with `"age": "teens"` shows on the page for ages 12 to 19 instead, under "Color and think". All the pages except Creation are drawn by `draw-coloring-pages.js`, kept outside this site.
+
 ## Other content
 
 - `js/data.js`: cities, Holy Days, stories, children's quiz, teens' questions, planner and studies.
