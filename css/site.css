@@ -154,3 +154,4 @@ textarea,input[type=text],input[type=date]{width:100%;border:2px solid #14203A55
 @media(max-height:500px) and (min-width:560px) and (max-width:760px){.paper svg{max-height:calc(100vh - 170px)}}
 @media(pointer:coarse) and (min-width:861px){.pal{grid-template-columns:repeat(6,1fr)}}
 @media(max-height:500px){header{position:static!important}}
+@media(max-width:760px){footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
