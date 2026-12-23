@@ -13,7 +13,7 @@ Pictures are grouped by `set`. A new set name gets its own button by itself. The
 
 An entry with `"age": "teens"` shows on the page for ages 12 to 19 instead, under "Color and think". All the pages except Creation are drawn by `draw-coloring-pages.js`, kept outside this site.
 
-Do not use hearts in any picture: the church does not use that symbol.
+Do not use hearts in any picture: the church does not use that symbol. In the pictures for ages 12 to 19, also keep out crosses (including window bars that make one), Trinity symbols such as linked rings, triangles or a dove, halos, mandalas, sunbursts, crescent moons, butterflies, and any other pagan or new age symbol.
 
 ## Other content
 
