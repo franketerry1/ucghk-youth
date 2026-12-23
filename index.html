@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UCG Youth Asia</title>
-<meta name="claude:search" content="A church youth website for Asia in two halves. Children of 5 to 12 color drawings of the days of Creation on screen, read illustrated Bible stories and play games. Teens of 12 to 19 get answers to big questions, a goal planner, quizzes and a letter to school. A dot map shows the Friday sunset crossing Asia. Bright cartoon and dusk-city illustrations.">
+<meta name="claude:search" content="A church youth website for Asia in two halves. Children of 5 to 12 color drawings of Creation, God’s Holy Days and the Ten Commandments on screen or on paper, read illustrated Bible stories and play games. Teens of 12 to 19 get answers to big questions, a goal planner, quizzes and a letter to school. A dot map shows the Friday sunset crossing Asia. Bright cartoon and dusk-city illustrations.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#16305C">
@@ -51,7 +51,7 @@
 <div class="view" id="v-kids">
  <section class="kidtop"><div class="w"><div class="txt"><h1>What shall we do today?</h1><div class="jump" id="jump"></div></div><div class="herd" id="herd"></div></div><div class="grass"></div></section>
  <section class="mysky"><div class="w"><div><b>My sky</b><span id="sky-n"></span></div><div class="stars" id="stars"></div></div></section>
- <section class="band skyb" id="k-color"><div class="w"><div class="head"><h2>Color God’s Creation</h2><p class="lead">Seven days, seven pictures. Tap one to color it here on a phone, an iPad or a computer. Or print them and get your crayons.</p></div><div class="sets" id="sets" hidden></div><div class="sheets" id="sheets"></div><div class="acts"><button class="btn" id="all-print">Print them all</button><button class="btn line" id="all-pdf">Get them all as a PDF</button></div><p class="say" id="all-say" role="status"></p></div></section>
+ <section class="band skyb" id="k-color"><div class="w"><div class="head"><h2>Pictures to color</h2><p class="lead">Choose a set, then tap a picture to color it here on a phone, an iPad or a computer. Or print them and get your crayons.</p></div><div class="sets" id="sets" role="group" aria-label="Sets of pictures" hidden></div><p class="setnote" id="set-note"></p><div class="sheets" id="sheets"></div><div class="acts" style="justify-content:center"><button class="btn gold" id="more" hidden>Show more pictures</button></div><div class="acts"><button class="btn" id="all-print"></button><button class="btn line" id="all-pdf"></button></div><p class="say" id="all-say" role="status"></p></div></section>
  <section class="band leaf" id="k-story"><div class="w"><div class="head"><h2>Children God noticed</h2><p class="lead">Six true stories from the Bible about girls and boys like you.</p></div><div class="books" id="books"></div></div></section>
  <section class="band sun" id="k-games"><div class="w play2">
   <div><h2>Find the pairs</h2><p class="lead" id="mt-say">Turn over two cards. Do they match?</p><div class="cards" id="cards"></div><div class="acts"><button class="btn" id="mt-new">Mix them up</button></div></div>
@@ -68,7 +68,7 @@
   <div class="trow"><button class="btn w1" id="co-undo">Undo</button><button class="btn w1" id="co-clear">Start again</button></div>
   <div class="trow"><button class="btn" id="co-save">Save picture</button><button class="btn" id="co-print">Print</button><button class="btn line" id="co-blank" style="grid-column:1/-1">Print it with no color</button><button class="btn line" id="co-pdf" style="grid-column:1/-1">Get a PDF to print later</button></div>
   <p class="say" id="co-say" role="status"></p>
-  <p class="v" id="co-v"></p></div>
+  <p class="story" id="co-story"></p><p class="v" id="co-v"></p><a class="nextp" id="co-next">Next picture: <span></span> →</a></div>
 </div></div></div>
 
 <div class="view" id="v-story"><div class="w"><a class="backl" href="#kids" style="margin-top:14px">← All the stories</a><div class="reader"><div class="pic" id="st-pic"></div>

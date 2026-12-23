@@ -153,3 +153,8 @@ textarea,input[type=text],input[type=date]{width:100%;border:2px solid #14203A55
 @media(pointer:coarse) and (min-width:861px){.pal{grid-template-columns:repeat(6,1fr)}}
 @media(max-height:500px){header{position:static!important}}
 @media(max-width:760px){footer{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
+.sets .chip{display:grid;gap:1px;text-align:left;padding:10px 20px;border-radius:18px}.sets .chip small{font:500 15px var(--sans);opacity:.8}.setnote{margin:0 0 20px;font-weight:600;font-size:19px}
+.tools .story{font-weight:600;font-size:18.5px;line-height:1.4}.nextp{font:600 19px var(--fun);padding:10px 0;display:inline-block}.pic1{display:inline-block;margin-top:8px;font-weight:700;padding:6px 0}
+@media(max-width:860px){.tools .story{order:8}.nextp{order:10}}
+@media(max-width:600px){.sets{display:grid;grid-template-columns:1fr;gap:8px}.sets .chip{grid-template-columns:1fr auto;align-items:center}}
+@media print{#sheet h1{font-size:30pt;margin:4mm 0}#sheet svg{max-height:152mm;max-width:166mm}#sheet p{font-size:13pt;margin-top:4mm}#sheet p.st{font-size:13.5pt;font-weight:600}}
