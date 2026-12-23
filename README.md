@@ -7,6 +7,8 @@ The youth companion to the members' site, for ages 5 to 12 and 12 to 19. Plain H
 1. Put the SVG in `coloring/`. Shapes that children should be able to fill need a white fill.
 2. Add an entry to `coloring/pages.json` with `id` (the file name without `.svg`), `set`, `label`, `title`, `story`, `verse`, `ref`, `alt` and `colors`. Copy an existing entry as a pattern.
 
+Every picture ends with a band of scripture words to color. They are exact words from its verse, listed in `keys.js` beside the drawing script, and repeated as `key` in `pages.json`. The printed page is built around them: the words to color, the whole verse, then a line to trace (ages 5 to 12) or lines to write on (ages 12 to 19).
+
 A new picture works on phones, iPads and paper with nothing else to do: printing and the PDFs are made from the same SVG.
 
 Pictures are grouped by `set`. A new set name gets its own button by itself. Each page shows one set at a time. The page for ages 5 to 12 shows eight pictures at most (or a full set of nine), with a button for more, so keep a set for ages 12 to 19 to eight or nine. The line under the buttons comes from `SETNOTE` in `js/app.js`.
