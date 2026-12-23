@@ -13,6 +13,8 @@ Pictures are grouped by `set`. A new set name gets its own button by itself. The
 
 An entry with `"age": "teens"` shows on the page for ages 12 to 19 instead, under "Color and think". All the pages except Creation are drawn by `draw-coloring-pages.js`, kept outside this site.
 
+Do not use hearts in any picture: the church does not use that symbol.
+
 ## Other content
 
 - `js/data.js`: cities, Holy Days, stories, children's quiz, teens' questions, planner and studies.
