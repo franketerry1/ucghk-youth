@@ -72,13 +72,3 @@ const YOUNG=[['Joseph','17','Sold by his own brothers and taken to a foreign cou
 ['Jesus','12','He sat with the teachers in the temple, listening and asking questions. Then He went home and obeyed His parents.','Luke 2:41-52']];
 
 const TEENSTUDY=[['Your Awesome Future','teachings/presentations/your-awesome-future.html','35 slides, about 20 min'],['The Wonderful World Tomorrow','teachings/presentations/the-wonderful-world-tomorrow.html','35 slides, about 20 min'],['What Is the Kingdom of God?','teachings/presentations/what-is-the-kingdom-of-god.html','42 slides, about 20 min'],['The Seven Laws of Success','teachings/presentations/the-seven-laws-of-success.html','32 slides, about 15 min'],['Did God Create a Devil?','teachings/presentations/did-god-create-a-devil.html','39 slides, about 20 min'],['How to Study the Bible','teachings/studies/how-to-study-the-bible.html','73 slides, about 35 min']];
-
-// Camps around the world, checked against ucg.org in December 2026. Dates change every year, so only the season is given.
-const UYC='https://www.ucg.org/members/uyc';
-const CAMPS=[['Philippines','Davao City, held in early June in 2026',UYC+'/international/philippines'],
-['Australia','Southern Highlands of New South Wales, every December','https://www.ucg.org/newest-updates/camp-australia-2026'],
-['United&nbsp;States','Camps in many states each summer, and a winter camp in the snow',UYC+'/teen'],
-['Canada','Camp Wildrose and Camp Alberta, in summer',UYC+'/international'],
-['United Kingdom','A summer camp for the whole family',UYC+'/international'],
-['Africa','Camps in Ghana, Kenya and South Africa','https://www.ucg.org/members/united-news/united-news-march-april-2026/united-youth-camps'],
-['South America','Lima, Peru, with campers from across Latin America','https://www.ucg.org/members/united-news/united-news-march-april-2026/united-youth-camps']];

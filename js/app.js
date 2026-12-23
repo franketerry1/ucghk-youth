@@ -205,7 +205,7 @@ let typed='';LF.forEach(i=>$('lt-'+i).oninput=()=>{if(own){typed=$('lt-out').val
 $('lt-out').oninput=()=>{own=true;$('lt-say').textContent='';ltSave()};$('lt-copy').onclick=()=>copy($('lt-out').value,$('lt-say'));$('lt-clear').onclick=()=>{LF.slice(1).forEach(i=>$('lt-'+i).value='');$('lt-kind').value='sat';own=false;$('lt-out').value=letter();ltSave();$('lt-say').textContent='Cleared.'};
 $('young').innerHTML=YOUNG.map(y=>`<div><b>${/^\d+$/.test(y[1])?'Age '+y[1]:y[1]}</b><h3>${y[0]}</h3><p>${y[2]}</p><small>${y[3]}</small></div>`).join('');
 $('stud').innerHTML=TEENSTUDY.map(s=>`<a href="${MAIN+s[1]}">${s[0]}<small>${s[2]}</small></a>`).join('');
-$('art-camp').innerHTML=Art.camp();$('camps').innerHTML=CAMPS.map(c=>`<a href="${c[2]}">${c[0]}<small>${c[1]}</small></a>`).join('');$('camp-all').href=UYC;
+
 
 /* ---------- which page ---------- */
 function route(){hush();const h=location.hash.slice(1);let v='home',go=null;if(['kids','teens','days'].includes(h))v=h;else if(/^color-/.test(h)){v='color';openColor(h.slice(6))}else if(/^story-/.test(h)){v='story';openStory(h.slice(6))}else if(/^k-/.test(h)&&$(h)){v='kids';go=h}else if(/^t-/.test(h)&&$(h)){v='teens';go=h}else if(h==='parents')go=h;

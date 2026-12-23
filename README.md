@@ -13,7 +13,7 @@ Pictures are grouped by `set`. Buttons to choose a set appear once there are two
 
 ## Other content
 
-- `js/data.js`: cities, camps, Holy Days, stories, children's quiz, teens' questions, planner and studies.
+- `js/data.js`: cities, Holy Days, stories, children's quiz, teens' questions, planner and studies.
 - `js/words.js`: proverbs, verses and teens' quizzes.
 - `holy-days.ics`: the calendar file, the same one as the members' site.
 
