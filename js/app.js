@@ -99,24 +99,48 @@ const setMode=m=>{mode=m;all('#seg button').forEach(b=>b.setAttribute('aria-pres
 $('pal').onclick=e=>{const c=e.target.dataset.c;if(!c)return;ink=c;all('#pal button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));if(mode==='rub')setMode('fill')};$('seg').onclick=e=>e.target.dataset.m&&setMode(e.target.dataset.m);
 const keep=()=>{hist.push(JSON.stringify(wk));if(hist.length>60)hist.shift()};
 function saved(){store.set('col-'+pg.id,wk);const need=Math.min(8,Math.ceil(all('[data-i]',svg).length*.3));if(Object.keys(wk.f).length+Math.floor(wk.s.length/2)>=need&&award('c:'+pg.id))$('co-say').textContent='Beautiful! You lit a star in your sky.'}
-async function openColor(id){await ready;pg=PAGES.find(p=>p.id===id);if(!pg){location.hash='kids';return}wk=work(id);hist=[];$('co-t').textContent=pg.title;$('co-v').textContent=pg.verse?`${pg.verse} ${pg.ref}`:'';$('co-say').textContent='';$('paper').textContent='';
- try{svg=(await getSvg(pg)).cloneNode(true)}catch(e){$('paper').textContent='This picture could not be opened. Check your connection and try again.';return}paint(svg,wk);$('paper').replaceChildren(svg)}
+let zoom=1;const setZoom=z=>{const P=$('paper');if(!svg)return;z=Math.max(1,Math.min(3,z));const cx=(P.scrollLeft+P.clientWidth/2)/P.scrollWidth,cy=(P.scrollTop+P.clientHeight/2)/P.scrollHeight;if(zoom===1&&z>1){const b=svg.getBoundingClientRect();P.style.height=P.offsetHeight+'px';P.dataset.w=Math.max(b.width,P.clientWidth-28)}zoom=z;P.classList.toggle('zoomed',z>1);if(z>1){svg.style.width=P.dataset.w*z+'px';P.scrollLeft=cx*P.scrollWidth-P.clientWidth/2;P.scrollTop=cy*P.scrollHeight-P.clientHeight/2}else{svg.style.width=P.style.height=''}$('z-in').disabled=z===3;$('z-out').disabled=z===1};
+$('z-in').onclick=()=>setZoom(zoom+.75);$('z-out').onclick=()=>setZoom(zoom-.75);addEventListener('resize',()=>zoom>1&&innerWidth!==lastW&&setZoom(1)||(lastW=innerWidth));let lastW=innerWidth;
+async function openColor(id){await ready;setZoom(1);pg=PAGES.find(p=>p.id===id);if(!pg){location.hash='kids';return}wk=work(id);hist=[];$('co-t').textContent=pg.title;$('co-v').textContent=pg.verse?`${pg.verse} ${pg.ref}`:'';$('co-say').textContent='';$('paper').textContent='';
+ try{svg=(await getSvg(pg)).cloneNode(true)}catch(e){$('paper').textContent='This picture could not be opened. Check your connection and try again.';return}paint(svg,wk);$('paper').replaceChildren(svg);setZoom(1)}
 const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return p.x.toFixed(1)+','+p.y.toFixed(1)};
 $('paper').onclick=e=>{const i=e.target.dataset?.i;if(i==null||mode==='cray'||!svg)return;const v=mode==='rub'?undefined:ink;if(wk.f[i]===v&&!(mode==='rub'&&wk.s.length))return;keep();if(v)wk.f[i]=v;else{delete wk.f[i];
   // rubbing out also takes away crayon lines that pass under the finger
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());wk.s=wk.s.filter(s=>!(s[1].match(/-?[\d.]+,-?[\d.]+/g)||[]).some(q=>{const[x,y]=q.split(',');return Math.hypot(x-p.x,y-p.y)<16}))}paint(svg,wk);saved()};
-$('paper').onpointerdown=e=>{if(mode!=='cray'||!svg||!svg.contains(e.target)||stroke)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(x){}keep();const p=at(e);stroke=[ink,`M${p}L${p}`];stroke.el=line(stroke);stroke.id=e.pointerId;svg.querySelector('.cray').append(stroke.el)};
-$('paper').onpointermove=e=>{if(!stroke||e.pointerId!==stroke.id)return;stroke[1]+='L'+at(e);stroke.el.setAttribute('d',stroke[1])};
-const lift=e=>{if(!stroke||e.pointerId!==stroke.id)return;wk.s.push([stroke[0],stroke[1]]);if(wk.s.length>400)wk.s.shift();stroke=null;saved()};$('paper').onpointerup=$('paper').onpointercancel=lift;
+// a pencil always wins over a resting hand, and a second finger (to pinch or move) never leaves a mark
+let penAt=-1e9;const drop=()=>{if(!stroke)return;stroke.el.remove();stroke=null;hist.pop()};
+$('paper').onpointerdown=e=>{if(mode!=='cray'||!svg||!svg.contains(e.target))return;if(e.pointerType==='pen'){if(stroke&&stroke.type!=='pen')drop();penAt=e.timeStamp}else if(e.pointerType==='touch'&&e.timeStamp-penAt<1500)return;
+ if(stroke){if(stroke.type==='touch'&&e.pointerType==='touch'&&stroke.n<12)drop();return}
+ if(e.button>0)return;e.preventDefault();try{svg.setPointerCapture(e.pointerId)}catch(x){}keep();const p=at(e);stroke=[ink,`M${p}L${p}`];stroke.el=line(stroke);stroke.id=e.pointerId;stroke.type=e.pointerType;stroke.n=0;svg.querySelector('.cray').append(stroke.el)};
+$('paper').onpointermove=e=>{if(!stroke||e.pointerId!==stroke.id)return;if(stroke.type==='pen')penAt=e.timeStamp;const L=e.getCoalescedEvents?.()||[];for(const q of L.length?L:[e]){stroke[1]+='L'+at(q);stroke.n++}stroke.el.setAttribute('d',stroke[1])};
+$('paper').onpointerup=e=>{if(!stroke||e.pointerId!==stroke.id)return;wk.s.push([stroke[0],stroke[1]]);if(wk.s.length>400)wk.s.shift();stroke=null;saved()};
+$('paper').onpointercancel=e=>{if(stroke&&e.pointerId===stroke.id)drop()};
 $('co-undo').onclick=()=>{if(hist.length&&svg){wk=JSON.parse(hist.pop());paint(svg,wk);store.set('col-'+pg.id,wk)}};
 $('co-clear').onclick=()=>{if(begun(wk)&&svg){keep();wk={f:{},s:[]};paint(svg,wk);store.set('col-'+pg.id,wk);$('co-say').textContent='A clean page. Tap Undo if you want the old one back.'}};
 function wrapText(c,t,x,y,w,lh){let l='';for(const s of t.split(' ')){if(l&&c.measureText(l+' '+s).width>w){c.fillText(l,x,y);y+=lh;l=s}else l=l?l+' '+s:s}c.fillText(l,x,y);return y+lh}
-$('co-save').onclick=async()=>{if(!svg)return;$('co-say').textContent='Getting your picture ready…';try{const s=svg.cloneNode(true);s.setAttribute('width',1080);s.setAttribute('height',990);const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));await im.decode();await document.fonts.load('600 60px Fredoka');
- const c=document.createElement('canvas');c.width=1240;c.height=1500;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1500);x.fillStyle='#1a1a1a';x.textAlign='center';x.font='600 84px Fredoka,sans-serif';x.fillText(pg.title,620,130);x.drawImage(im,80,180,1080,990);x.font='500 38px Fredoka,sans-serif';const y=wrapText(x,pg.verse||'',620,1246,1060,50);x.font='600 28px Fredoka,sans-serif';x.fillText(pg.ref||'',620,y+4);
- $('co-say').textContent=await save(pg.id+'.png',await new Promise(r=>c.toBlob(r,'image/png')))}catch(e){$('co-say').textContent='That did not save. Try once more.'}};
-function print1(blank){if(!svg)return;const s=svg.cloneNode(true);if(blank)paint(s,{f:{},s:[]});$('sheet').innerHTML=`<div class="r"><span>${esc(pg.label||'')}</span><span>Name ______________________</span></div><h1>${esc(pg.title)}</h1><div class="p" style="width:100%"></div><p>${esc(pg.verse||'')}<br><small>${esc(pg.ref||'')}</small></p>`;$('sheet').querySelector('.p').append(s);
- if(window.claude){$('co-say').textContent='Printing works on the live site. In this preview, use Save picture.';return}window.print()}
-$('co-print').onclick=()=>print1(false);$('co-blank').onclick=()=>print1(true);
+// draw one picture with its title and verse: as a keepsake image, or as an A4 sheet with a line for a name
+async function drawPage(p,w,a4){const s=paint((await getSvg(p)).cloneNode(true),w);s.setAttribute('width',1080);s.setAttribute('height',990);const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(s));await im.decode();await Promise.all(['600 60px Fredoka','500 38px Fredoka'].map(f=>document.fonts.load(f)));
+ const k=a4?4/3:1,H=a4?1754:1500,top=a4?120:0,c=document.createElement('canvas');c.width=Math.round(1240*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.scale(k,k);x.fillStyle='#fff';x.fillRect(0,0,1240,H);x.fillStyle='#1a1a1a';
+ if(a4){x.font='600 30px Fredoka,sans-serif';x.fillText(p.label||'',80,110);x.textAlign='right';x.fillText('Name',800,110);x.fillRect(815,112,345,3)}
+ x.textAlign='center';let z=84;do x.font=`600 ${z}px Fredoka,sans-serif`;while(x.measureText(p.title).width>1080&&(z-=4)>30);x.fillText(p.title,620,130+top);x.drawImage(im,80,180+top,1080,990);x.font='500 38px Fredoka,sans-serif';const y=wrapText(x,p.verse||'',620,1246+top,1060,50);x.font='600 28px Fredoka,sans-serif';x.fillText(p.ref||'',620,y+4);return c}
+const blobOf=(c,type,q)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('no picture')),type,q));
+// a small PDF: one full-page picture on each A4 page, so it prints the same from any phone or shop
+async function pdfOf(pages){const E=new TextEncoder(),out=[],pos=[];let n=0;const put=b=>{b=typeof b==='string'?E.encode(b):b;out.push(b);n+=b.length},obj=(i,...b)=>{pos[i]=n;put(i+' 0 obj\n');b.forEach(put);put('\nendobj\n')};put('%PDF-1.4\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((p,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+ for(let i=0;i<pages.length;i++){const c=await drawPage(...pages[i],true),d=new Uint8Array(await(await blobOf(c,'image/jpeg',.9)).arrayBuffer()),a=3+i*3,q='q 595 0 0 842 0 0 cm /I Do Q';
+  obj(a,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${a+1} 0 R>>>>/Contents ${a+2} 0 R>>`);obj(a+1,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${d.length}>>stream\n`,d,'\nendstream');obj(a+2,`<</Length ${q.length}>>stream\n${q}\nendstream`);c.width=c.height=0}
+ const x=n;put(`xref\n0 ${pos.length}\n0000000000 65535 f \n`+pos.slice(1).map(p=>String(p).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${pos.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+// on a phone or iPad the share sheet can put a picture in Photos, send it to family, or print it
+async function hand(name,blob){if(!window.claude&&matchMedia('(pointer:coarse)').matches){const f=new File([blob],name,{type:blob.type});if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return'Done.'}catch(e){if(e.name==='AbortError')return'Not saved.'}}return save(name,blob)}
+const blank={f:{},s:[]};let busy=false;
+async function make(say,fn){if(busy)return;busy=true;say.textContent='Getting it ready…';try{say.textContent=await fn()}catch(e){say.textContent='That did not work. Try once more.'}busy=false}
+$('co-save').onclick=()=>svg&&make($('co-say'),async()=>hand(pg.id+'.png',await blobOf(await drawPage(pg,wk),'image/png')));
+async function printPages(L){const s=await Promise.all(L.map(async([p,w])=>paint((await getSvg(p)).cloneNode(true),w)));$('sheet').innerHTML=L.map(([p])=>`<section><div class="r"><span>${esc(p.label||'')}</span><span>Name ______________________</span></div><h1>${esc(p.title)}</h1><div class="p"></div><p>${esc(p.verse||'')}<br><small>${esc(p.ref||'')}</small></p></section>`).join('');all('#sheet .p').forEach((e,i)=>e.append(s[i]));await document.fonts.load('600 60px Fredoka');
+ if(window.claude)return'Printing works on the live site. '+await save(L.length>1?'coloring-book.pdf':L[0][0].id+'-to-print.pdf',await pdfOf(L));window.print();return''}
+$('co-print').onclick=()=>svg&&make($('co-say'),()=>printPages([[pg,wk]]));$('co-blank').onclick=()=>svg&&make($('co-say'),()=>printPages([[pg,blank]]));
+$('co-pdf').onclick=()=>svg&&make($('co-say'),async()=>hand(pg.id+'-to-print.pdf',await pdfOf([[pg,blank]])));
+const shown=()=>PAGES.filter(p=>set==='All'||p.set===set).map(p=>[p,blank]);
+$('all-print').onclick=()=>PAGES.length&&make($('all-say'),()=>printPages(shown()));$('all-pdf').onclick=()=>PAGES.length&&make($('all-say'),async()=>hand('coloring-book.pdf',await pdfOf(shown())));
 ready=fetch('coloring/pages.json').then(r=>r.json()).then(L=>{PAGES=L.filter(p=>p&&/^[\w-]+$/.test(p.id))}).catch(()=>{}).then(()=>{drawSheets();drawStars()});
 
 /* ---------- stories ---------- */

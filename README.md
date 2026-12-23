@@ -7,6 +7,8 @@ The youth companion to the members' site, for ages 5 to 12 and 12 to 19. Plain H
 1. Put the SVG in `coloring/`. Shapes that children should be able to fill need a white fill.
 2. Add an entry to `coloring/pages.json` with `id` (the file name without `.svg`), `set`, `label`, `title`, `verse`, `ref`, `alt` and `colors`. Copy an existing entry as a pattern.
 
+A new picture works on phones, iPads and paper with nothing else to do: printing and the PDFs are made from the same SVG.
+
 Pictures are grouped by `set`. Buttons to choose a set appear once there are two or more.
 
 ## Other content
